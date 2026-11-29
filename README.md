@@ -30,8 +30,8 @@ make setup
 
 This checks the prerequisites, creates `.env` with freshly generated secrets, installs the dependencies and git hooks, and starts the stack. Then open:
 
-- Frontend: http://localhost:3000
-- API docs (Swagger UI): http://localhost:8000/docs
+- Frontend: http://localhost:3042
+- API docs (Swagger UI): http://localhost:8042/docs
 
 Run `make` to list every command.
 
@@ -147,7 +147,7 @@ make backup     # dumps the database into backups/ (restore with make restore fi
 
 ## Troubleshooting
 
-- **A port is already in use**: change `POSTGRES_PORT`, `API_PORT` or `WEB_PORT` in `.env`, then `make up`.
+- **A port is already in use**: Postulo uses its own ports (5442, 8042, 3042) so it can run next to other local stacks. If one is still taken, change `POSTGRES_PORT`, `API_PORT` or `WEB_PORT` in `.env`, then `make up`. A `.env` created before these ports still has 5432, 8000 and 3000: update those three lines.
 - **Docker Desktop freezes or a container cannot be stopped (macOS)**: hot reload uses Compose Watch, which copies files into containers instead of bind-mounting folders, to avoid this. If it still happens, restart Docker Desktop, update it, and try another file sharing implementation in *Settings > General*.
 - **`localhost` does not resolve**: check that `/etc/hosts` contains `127.0.0.1 localhost` and `::1 localhost`.
 - **The API container exits at startup**: read `make logs`; a missing or invalid setting is reported by name.

@@ -6,7 +6,9 @@
 set -uo pipefail
 
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
-WEB_URL="http://localhost:${WEB_PORT:-3000}"
+# The web port from .env (only that line is read), else the stack's default
+WEB_PORT="${WEB_PORT:-$(sed -n 's/^WEB_PORT=//p' "$ROOT/.env" 2>/dev/null)}"
+WEB_URL="http://localhost:${WEB_PORT:-3042}"
 LOG_DIR="$HOME/Library/Logs/Postulo"
 # Claude's working files (offers read, applications written): personal, kept 2 weeks
 WORK_DIR="$HOME/.cache/postulo/hunt"
