@@ -6,7 +6,7 @@
 set -uo pipefail
 
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
-WEB_URL="http://localhost:${WEB_PORT:-3000}"
+WEB_URL="http://localhost:${WEB_PORT:-3042}"
 LOG_DIR="$HOME/Library/Logs/Postulo"
 # Claude's working files (offers read, applications written): personal, kept 2 weeks
 WORK_DIR="$HOME/.cache/postulo/hunt"

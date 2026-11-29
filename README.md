@@ -30,8 +30,8 @@ make setup
 
 This checks the prerequisites, creates `.env` with freshly generated secrets, installs the dependencies and git hooks, and starts the stack. Then open:
 
-- Frontend: http://localhost:3000
-- API docs (Swagger UI): http://localhost:8000/docs
+- Frontend: http://localhost:3042
+- API docs (Swagger UI): http://localhost:8042/docs
 
 Run `make` to list every command.
 

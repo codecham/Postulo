@@ -33,7 +33,7 @@ jobs:
           POSTGRES_USER: ci
           POSTGRES_PASSWORD: ci-password
           POSTGRES_DB: ci
-        ports: ["5432:5432"]
+        ports: ["5442:5432"]
         options: >-
           --health-cmd "pg_isready -U ci -d ci"
           --health-interval 5s

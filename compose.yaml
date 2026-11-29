@@ -23,7 +23,7 @@ x-api-environment: &api-environment
   # Optional: free Adzuna keys add on-site offers (Belgium...) to the job search
   ADZUNA_APP_ID: ${ADZUNA_APP_ID:-}
   ADZUNA_APP_KEY: ${ADZUNA_APP_KEY:-}
-  CORS_ORIGINS: '["http://localhost:${WEB_PORT:-3000}"]'
+  CORS_ORIGINS: '["http://localhost:${WEB_PORT:-3042}"]'
 
 services:
   db:
@@ -34,7 +34,7 @@ services:
       POSTGRES_DB: ${POSTGRES_DB}
     ports:
       # Published on 127.0.0.1 only: reachable from your machine, not from your network
-      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+      - "127.0.0.1:${POSTGRES_PORT:-5442}:5432"
     volumes:
       - pgdata:/var/lib/postgresql
     healthcheck:
@@ -62,7 +62,7 @@ services:
       target: runtime
     environment: *api-environment
     ports:
-      - "127.0.0.1:${API_PORT:-8000}:8000"
+      - "127.0.0.1:${API_PORT:-8042}:8000"
     depends_on:
       db:
         condition: service_healthy
@@ -103,7 +103,7 @@ services:
       # The web server calls the API over the Compose network, never from the browser
       API_URL: http://api:8000
     ports:
-      - "127.0.0.1:${WEB_PORT:-3000}:3000"
+      - "127.0.0.1:${WEB_PORT:-3042}:3000"
     depends_on:
       api:
         condition: service_healthy
