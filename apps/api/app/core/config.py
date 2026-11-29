@@ -34,7 +34,7 @@ class Settings(BaseSettings):
     postgres_password: SecretStr
     postgres_db: str
     postgres_host: str = "localhost"
-    postgres_port: int = 5432
+    postgres_port: int = 5442
 
     # At least 32 characters: shorter HMAC keys can be brute-forced
     jwt_secret_key: SecretStr = Field(min_length=32)
@@ -44,8 +44,8 @@ class Settings(BaseSettings):
     remember_me_expire_days: int = Field(default=30, ge=1, le=365)
 
     # Browser origins allowed to call the API directly.
-    # In .env, write it as JSON: CORS_ORIGINS=["http://localhost:3000"]
-    cors_origins: list[str] = ["http://localhost:3000"]
+    # In .env, write it as JSON: CORS_ORIGINS=["http://localhost:3042"]
+    cors_origins: list[str] = ["http://localhost:3042"]
 
     # Anyone can create an account. Set to false for a private instance (create users
     # with `make create-user` instead).
